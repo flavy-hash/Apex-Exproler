@@ -1,0 +1,609 @@
+/* Tours listing page (resources/views/tours/index.blade.php). Imported from app.css. */
+
+@layer components {
+    .ax-tours-page { padding-top: clamp(2rem, 4vw, 3rem); }
+
+    /* ---------- Filters ---------- */
+
+    .ax-tour-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        padding: clamp(1rem, 2.5vw, 1.5rem);
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1e293b0d, 0 18px 40px -30px #1e293b59;
+    }
+
+    .ax-tour-tabs {
+        min-width: 0; /* fieldsets default to min-content width, which overflows the card */
+        display: flex;
+        gap: .5rem;
+        overflow-x: auto;
+        padding-bottom: .25rem;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
+    }
+
+    .ax-tour-tab {
+        position: relative;
+        flex: none;
+
+        input { position: absolute; opacity: 0; pointer-events: none; }
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .6rem 1rem;
+            border-radius: 9999px;
+            background: var(--color-ax-cream);
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--color-ax-forest);
+            cursor: pointer;
+            transition: background-color .15s, color .15s;
+        }
+
+        small {
+            display: inline-grid;
+            place-items: center;
+            min-width: 1.5rem;
+            height: 1.5rem;
+            padding-inline: .35rem;
+            border-radius: 9999px;
+            background: #06402b14;
+            font-size: .75rem;
+        }
+
+        &:hover span { background: var(--color-ax-beige); }
+        input:checked + span { background: var(--color-ax-forest); color: #fff; }
+        input:checked + span small { background: var(--color-ax-sand); color: var(--color-ax-ink); }
+        input:focus-visible + span { outline: 2px solid var(--color-ax-ochre); outline-offset: 2px; }
+    }
+
+    .ax-tour-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        @media (min-width: 1024px) { grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)) auto; align-items: end; }
+    }
+
+    .ax-tour-search {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding-inline: 1rem;
+        border-radius: .9rem;
+        background: var(--color-ax-cream);
+        color: var(--color-slate-500);
+        box-shadow: inset 0 0 0 1px #1e293b14;
+
+        grid-column: 1 / -1;
+
+        @media (min-width: 1024px) { grid-column: auto; }
+
+        &:focus-within { outline: 2px solid var(--color-ax-green); outline-offset: 1px; background: #fff; }
+
+        input {
+            width: 100%;
+            padding-block: .8rem;
+            background: transparent;
+            color: var(--color-ax-ink);
+            outline: none;
+        }
+    }
+
+    .ax-tour-select {
+        display: grid;
+        gap: .3rem;
+
+        span {
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-ax-forest);
+        }
+
+        select {
+            width: 100%;
+            padding: .7rem 2.25rem .7rem .85rem;
+            border-radius: .9rem;
+            background: var(--color-ax-cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2306402b'%3E%3Cpath d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z'/%3E%3C/svg%3E") no-repeat right .7rem center / 1.1rem;
+            box-shadow: inset 0 0 0 1px #1e293b14;
+            color: var(--color-ax-ink);
+            font-weight: 600;
+            appearance: none;
+            cursor: pointer;
+
+            &:focus { outline: 2px solid var(--color-ax-green); outline-offset: 1px; }
+        }
+    }
+
+    /* With JS the filters apply instantly, so the button only helps the search box. */
+    .ax-tour-apply {
+        grid-column: 1 / -1;
+        height: 2.9rem;
+
+        @media (min-width: 1024px) { grid-column: auto; }
+    }
+
+    .ax-tour-results-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem 1rem;
+        margin-top: 2rem;
+        color: var(--color-slate-600);
+
+        strong { color: var(--color-ax-forest); font-size: 1.1rem; }
+    }
+
+    /* ---------- Cards ---------- */
+
+    .ax-tour-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 1.25rem;
+
+        @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 1024px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        > li { display: flex; }
+    }
+
+    .ax-tcard {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1e293b0d, 0 16px 34px -26px #1e293b59;
+        transition: transform .25s, box-shadow .25s;
+
+        &:hover { transform: translateY(-4px); box-shadow: 0 1px 2px #1e293b0d, 0 26px 46px -28px #1e293b73; }
+
+        /* Linked from the home page slider (/tours#slug). */
+        &:target { box-shadow: 0 0 0 3px var(--color-ax-sand), 0 26px 46px -28px #1e293b73; }
+    }
+
+    .ax-tcard-media {
+        position: relative;
+        aspect-ratio: 16 / 11;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: scale .6s cubic-bezier(.2, .7, .2, 1);
+
+            .ax-tcard:hover & { scale: 1.05; }
+        }
+    }
+
+    .ax-tcard-days,
+    .ax-tcard-rating {
+        position: absolute;
+        top: .85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        padding: .35rem .75rem;
+        border-radius: 9999px;
+        font-size: .8rem;
+        font-weight: 700;
+    }
+
+    .ax-tcard-days { left: .85rem; background: var(--color-ax-forest); color: #fff; }
+
+    .ax-tcard-rating {
+        right: .85rem;
+        background: #fffffff0;
+        color: var(--color-ax-ink);
+
+        svg { color: var(--color-ax-ochre); }
+    }
+
+    .ax-tcard-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 1.25rem 1.35rem 1.35rem;
+    }
+
+    .ax-tcard-location {
+        display: flex;
+        align-items: center;
+        gap: .35rem;
+        font-size: .85rem;
+        font-weight: 600;
+        color: var(--color-ax-rust);
+    }
+
+    .ax-tcard-title {
+        margin-top: .4rem;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--color-ax-forest);
+    }
+
+    .ax-tcard-summary { margin-top: .5rem; color: var(--color-slate-600); }
+
+    .ax-tcard-highlights {
+        display: grid;
+        gap: .35rem;
+        margin-top: 1rem;
+        font-size: .9rem;
+        color: var(--color-ax-ink);
+
+        li { display: flex; align-items: flex-start; gap: .45rem; }
+        svg { flex: none; margin-top: .2rem; color: var(--color-ax-green); }
+    }
+
+    .ax-tcard-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+        margin-top: 1rem;
+
+        a {
+            display: inline-block;
+            padding: .25rem .65rem;
+            border-radius: 9999px;
+            background: var(--color-ax-cream);
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--color-ax-forest);
+            transition: background-color .15s;
+
+            &:hover { background: var(--color-ax-beige); }
+        }
+    }
+
+    .ax-tcard-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto; /* pin the price row to the bottom so cards line up */
+        padding-top: 1.1rem;
+        border-top: 1px solid #1e293b14;
+    }
+
+    /* Keep a gap between the content and the price row. */
+    .ax-tcard-body > :nth-last-child(2) { margin-bottom: 1.25rem; }
+
+    .ax-tcard-price {
+        display: grid;
+        line-height: 1.1;
+
+        small { font-size: .75rem; color: var(--color-slate-500); }
+        strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--color-ax-forest); }
+    }
+
+    /* ---------- Empty + custom trip ---------- */
+
+    .ax-tour-empty {
+        margin-top: 1.5rem;
+        padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+        border-radius: 1.5rem;
+        background: var(--color-ax-cream);
+        text-align: center;
+
+        p { max-width: 32rem; margin: .75rem auto 0; color: var(--color-slate-600); }
+    }
+
+    .ax-tour-custom {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: clamp(3rem, 6vw, 4.5rem);
+        padding: clamp(1.75rem, 4vw, 2.75rem);
+        border-radius: 2rem;
+        background: var(--color-ax-cream);
+        box-shadow: inset 0 0 0 1px #06402b14;
+
+        @media (min-width: 1024px) { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+}
+
+/* ---------- Tour detail page (resources/views/tours/show.blade.php) ---------- */
+
+@layer components {
+    .ax-route {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1rem;
+
+        @media (min-width: 768px) { grid-template-columns: minmax(0, 1fr) 15rem; }
+    }
+
+    .ax-route-map {
+        position: relative;
+        z-index: 0; /* keep Leaflet panes under the sticky header and menus */
+        min-height: clamp(18rem, 42vw, 24rem); /* grows to match a long stop list */
+        overflow: hidden;
+        border-radius: 1.25rem;
+        background: var(--color-ax-cream);
+        box-shadow: inset 0 0 0 1px #1e293b1a;
+    }
+
+    .ax-route-stops {
+        display: grid;
+        align-content: start;
+        gap: .2rem;
+        padding: .75rem;
+        border-radius: 1.25rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1e293b0d, 0 14px 30px -24px #1e293b66;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .55rem .5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--color-ax-forest);
+
+            & + li { border-top: 1px dashed #1e293b1f; }
+        }
+
+        small {
+            display: block;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-ax-rust);
+        }
+    }
+
+    .ax-route-num {
+        display: grid;
+        place-items: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        flex: none;
+        border-radius: 9999px;
+        background: var(--color-ax-forest);
+        color: #fff;
+        font-size: .85rem;
+    }
+
+    .ax-route-note { margin-top: .5rem; font-size: .8rem; color: var(--color-slate-500); }
+
+    .ax-itinerary-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .ax-days {
+        margin-top: 1rem;
+        overflow: hidden;
+        border-radius: 1.25rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1e293b0d, 0 16px 34px -28px #1e293b66;
+    }
+
+    .ax-day {
+        & + & { border-top: 1px solid #1e293b14; }
+
+        summary {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1.35rem;
+            list-style: none;
+            cursor: pointer;
+            transition: background-color .15s;
+
+            &::-webkit-details-marker { display: none; }
+            &:hover { background: var(--color-ax-cream); }
+        }
+
+        &[open] summary { background: var(--color-ax-cream); }
+        &[open] .ax-day-caret { rotate: 180deg; }
+    }
+
+    .ax-day-label {
+        flex: none;
+        min-width: 5.25rem;
+        padding: .3rem .7rem;
+        border-radius: 9999px;
+        background: var(--color-ax-forest);
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-align: center;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    .ax-day-title {
+        flex: 1;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--color-ax-forest);
+    }
+
+    .ax-day-caret {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex: none;
+        color: var(--color-ax-ochre);
+        transition: rotate .2s;
+    }
+
+    .ax-day-body {
+        padding: 1.25rem 1.35rem 1.5rem;
+
+        > p { font-size: 1.02rem; line-height: 1.75; color: var(--color-slate-600); }
+    }
+
+    .ax-day-media {
+        position: relative;
+        margin-bottom: 1.1rem;
+        overflow: hidden;
+        border-radius: 1rem;
+
+        img { width: 100%; height: clamp(12rem, 30vw, 17rem); object-fit: cover; }
+
+        figcaption {
+            position: absolute;
+            bottom: .75rem;
+            left: .75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .35rem .8rem;
+            border-radius: 9999px;
+            background: #06402bd9;
+            font-size: .8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+    }
+
+    .ax-day-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem 2rem;
+        margin-top: 1.1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #1e293b14;
+        font-size: .92rem;
+
+        dt {
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-ax-rust);
+        }
+
+        dd { margin-top: .2rem; font-weight: 700; color: var(--color-ax-forest); }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            text-decoration: underline;
+            text-decoration-color: #f28a0c80;
+            text-underline-offset: 4px;
+
+            &:hover { color: var(--color-ax-rust); }
+        }
+    }
+
+    .ax-incl {
+        display: grid;
+        gap: 0 2rem;
+
+        @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .ax-incl-list {
+        display: grid;
+        gap: .6rem;
+        margin-top: 1rem;
+
+        li { display: flex; align-items: flex-start; gap: .55rem; color: var(--color-ax-ink); }
+        svg { flex: none; margin-top: .1rem; }
+
+        &.is-yes svg { color: var(--color-ax-green); }
+        &.is-no svg { color: #b91c1c; }
+    }
+
+    .ax-price-card {
+        padding: 1.6rem;
+        border-radius: 1.5rem;
+        background:
+            radial-gradient(circle at 100% 0%, #ffa62b33, transparent 45%),
+            var(--color-ax-forest);
+        color: #fff;
+        box-shadow: 0 24px 48px -32px #06402bcc;
+
+        dl {
+            display: grid;
+            margin: 1.25rem 0;
+            border-top: 1px solid #ffffff26;
+        }
+
+        dl > div {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-block: .65rem;
+            border-bottom: 1px solid #ffffff26;
+            font-size: .92rem;
+        }
+
+        dt { color: #ffffffb3; }
+        dd { font-weight: 700; text-align: right; }
+    }
+
+    .ax-price-from { font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ax-sand); }
+    .ax-price-amount { font-family: var(--font-display); font-size: 2.75rem; font-weight: 600; line-height: 1.05; }
+    .ax-price-note { margin-top: .3rem; font-size: .85rem; color: #ffffffb3; }
+    .ax-price-small { margin-top: .9rem; font-size: .8rem; text-align: center; color: #ffffffa6; }
+}
+
+/* Map pins and popups sit outside the layer so they win over Leaflet's own stylesheet. */
+.ax-map-pin {
+    background: none;
+    border: 0;
+
+    span {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 3px solid #fff;
+        border-radius: 9999px;
+        background: var(--color-ax-forest);
+        box-shadow: 0 4px 12px #0f172a59;
+        font: 800 13px/1 var(--font-sans);
+        color: #fff;
+    }
+}
+
+.ax-route-map .leaflet-popup-content {
+    margin: .7rem .9rem;
+    font: 600 .85rem/1.4 var(--font-sans);
+    color: var(--color-ax-ink);
+
+    strong { color: var(--color-ax-rust); }
+}
+
+@layer components {
+    /* Card links added with the detail pages. */
+    .ax-tcard-media { display: block; }
+    .ax-tcard-title a:hover { color: var(--color-ax-rust); }
+
+    .ax-tcard-enquire {
+        align-self: flex-end;
+        margin-top: .5rem;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--color-slate-500);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover { color: var(--color-ax-rust); }
+    }
+}

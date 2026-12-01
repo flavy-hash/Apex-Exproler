@@ -1,0 +1,144 @@
+/* Blog list + article pages (resources/views/blog/*). Imported from app.css. */
+
+@layer components {
+    .ax-post-meta {
+        margin-bottom: .45rem;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--color-slate-500);
+    }
+
+    /* ---------- Article page ---------- */
+
+    .ax-post-title {
+        max-width: 56rem;
+        font-size: clamp(2.25rem, 5.5vw, 4rem);
+        line-height: 1.05;
+        text-wrap: balance;
+    }
+
+    .ax-post-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem .6rem;
+        margin-top: 1.1rem;
+        font-size: .95rem;
+        font-weight: 600;
+        color: #ffffffe0;
+    }
+
+    .ax-post-layout {
+        max-width: 46rem;
+        margin-inline: auto;
+    }
+
+    .ax-post-lead {
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid #1e293b1a;
+        font-family: var(--font-display);
+        font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+        line-height: 1.4;
+        color: var(--color-ax-forest);
+    }
+
+    /* Typography for Markdown article bodies. */
+    .ax-prose {
+        margin-top: 1.75rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #334155;
+
+        > * + * { margin-top: 1.25em; }
+
+        h2 {
+            margin-top: 2.2em;
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2rem);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-ax-forest);
+        }
+
+        h3 {
+            margin-top: 1.8em;
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--color-ax-forest);
+        }
+
+        h2 + *, h3 + * { margin-top: .6em; }
+
+        strong { font-weight: 700; color: var(--color-ax-ink); }
+        em { font-style: italic; }
+
+        a {
+            font-weight: 600;
+            color: var(--color-ax-rust);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+
+            &:hover { color: var(--color-ax-forest); }
+        }
+
+        ul, ol { padding-left: 1.4em; }
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+        li + li { margin-top: .5em; }
+        li::marker { color: var(--color-ax-ochre); }
+
+        blockquote {
+            padding: 1rem 1.4rem;
+            border-left: 4px solid var(--color-ax-sand);
+            border-radius: 0 1rem 1rem 0;
+            background: var(--color-ax-cream);
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-ax-forest);
+        }
+
+        img { width: 100%; border-radius: 1.25rem; }
+
+        hr { border: 0; border-top: 1px solid #1e293b1a; }
+
+        table { width: 100%; font-size: .95rem; border-collapse: collapse; }
+        th, td { padding: .6rem .75rem; border-bottom: 1px solid #1e293b1a; text-align: left; }
+        th { font-weight: 700; color: var(--color-ax-forest); }
+
+        code {
+            padding: .1em .35em;
+            border-radius: .35rem;
+            background: var(--color-ax-cream);
+            font-size: .9em;
+        }
+    }
+
+    .ax-post-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #1e293b1a;
+    }
+
+    .ax-post-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+        padding: clamp(1.5rem, 4vw, 2.25rem);
+        border-radius: 1.75rem;
+        background:
+            radial-gradient(circle at 0% 100%, #ffa62b40, transparent 50%),
+            var(--color-ax-forest);
+        color: #fff;
+
+        @media (min-width: 640px) { flex-direction: row; align-items: center; justify-content: space-between; }
+
+        h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+        p { margin-top: .4rem; color: #ffffffcc; }
+    }
+}
