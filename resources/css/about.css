@@ -1,0 +1,331 @@
+/* About Us page (resources/views/about.blade.php) + shared inner-page hero. Imported from app.css. */
+
+@layer components {
+    /* ---------- Inner page hero ---------- */
+
+    .ax-page-hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: flex-end;
+        min-height: clamp(38rem, 92svh, 62rem); /* inner pages; the home hero is full screen */
+        overflow: hidden;
+        background: var(--color-ax-forest);
+        color: #fff;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, #1e293b99 0%, #1e293b26 45%, #06402bd9 100%);
+        }
+    }
+
+    .ax-page-hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ax-page-hero-body {
+        padding-top: 8rem;
+        padding-bottom: clamp(2.5rem, 6vw, 4rem);
+        text-shadow: 0 1px 14px #0f172a80; /* keeps text readable over bright photos */
+    }
+
+    .ax-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        font-size: .85rem;
+        font-weight: 600;
+        color: #ffffffcc;
+
+        li + li::before { content: '/'; margin-right: .5rem; opacity: .6; }
+        a:hover { color: var(--color-ax-sand); }
+        [aria-current] { color: var(--color-ax-sand); }
+    }
+
+    .ax-page-hero-title {
+        margin-top: .75rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.75rem, 7vw, 5rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -.02em;
+    }
+
+    .ax-page-hero-text {
+        max-width: 38rem;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        color: #ffffffd9;
+    }
+
+    .ax-bg-cream {
+        background: var(--color-ax-cream);
+
+        .ax-step.is-active { background: #fff; }
+    }
+
+    /* ---------- Our story ---------- */
+
+    .ax-story-grid {
+        display: grid;
+        gap: 3.5rem;
+        align-items: center;
+
+        @media (min-width: 1024px) { grid-template-columns: 1.05fr .95fr; gap: 4.5rem; }
+    }
+
+    .ax-story-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin-top: 1.75rem;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            background: var(--color-ax-cream);
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--color-ax-forest);
+            box-shadow: inset 0 0 0 1px #06402b1a;
+
+            svg { color: var(--color-ax-ochre); }
+        }
+    }
+
+    .ax-story-collage {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 1rem;
+        width: 100%;
+        max-width: 36rem;
+        margin-inline: auto;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            box-shadow: 0 24px 40px -28px #06402b99;
+        }
+
+        img:first-child {
+            grid-row: span 2;
+            aspect-ratio: 3 / 4.6;
+            border-radius: 999px 999px 1.5rem 1.5rem;
+        }
+
+        img:not(:first-child) { aspect-ratio: 1; }
+
+        .ax-about-stamp { bottom: 1.5rem; left: -.75rem; }
+    }
+
+    /* ---------- Mission ---------- */
+
+    .ax-mission {
+        padding-block: clamp(4rem, 8vw, 6.5rem);
+        background:
+            radial-gradient(circle at 85% 20%, #ffa62b26, transparent 45%),
+            var(--color-ax-forest);
+        text-align: center;
+
+        .ax-eyebrow { color: var(--color-ax-sand); }
+    }
+
+    .ax-mission-quote {
+        max-width: 56rem;
+        margin: 1rem auto 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3.6vw, 2.75rem);
+        font-weight: 500;
+        line-height: 1.25;
+        color: #fff;
+        text-wrap: balance;
+    }
+
+    /* ---------- Values ---------- */
+
+    .ax-values-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 3rem;
+
+        @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 1024px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .ax-value {
+        position: relative;
+        padding: 1.75rem 1.5rem;
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1e293b0d, 0 14px 30px -22px #1e293b40;
+        transition: transform .25s, box-shadow .25s;
+
+        &:hover { transform: translateY(-4px); box-shadow: 0 1px 2px #1e293b0d, 0 22px 40px -24px #1e293b59; }
+    }
+
+    .ax-value-icon {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 1rem;
+        background: var(--color-ax-forest);
+        color: var(--color-ax-sand);
+    }
+
+    .ax-value-num {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem;
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        line-height: 1;
+        color: #06402b1a;
+    }
+
+    .ax-value-title {
+        margin-top: 1.25rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--color-ax-forest);
+    }
+
+    .ax-value-text { margin-top: .5rem; color: var(--color-slate-600); }
+
+    /* ---------- Team ---------- */
+
+    .ax-team { background: var(--color-ax-cream); }
+
+    .ax-roles-grid,
+    .ax-members-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2.75rem;
+
+        @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 1024px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .ax-role {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: flex-end;
+        min-height: 22rem;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        color: #fff;
+
+        img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: scale .6s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, transparent 35%, #042a1df2 100%);
+        }
+
+        &:hover img { scale: 1.06; }
+    }
+
+    .ax-role-body {
+        padding: 1.5rem;
+
+        h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+        p { margin-top: .4rem; font-size: .95rem; color: #ffffffd9; }
+    }
+
+    .ax-member {
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 14px 30px -22px #1e293b40;
+
+        img,
+        .ax-member-initials {
+            width: 8rem;
+            height: 8rem;
+            margin-inline: auto;
+            border-radius: 9999px;
+            object-fit: cover;
+        }
+    }
+
+    .ax-member-initials {
+        display: grid;
+        place-items: center;
+        background: var(--color-ax-beige);
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        color: var(--color-ax-forest);
+    }
+
+    .ax-member-name {
+        margin-top: 1rem;
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--color-ax-forest);
+    }
+
+    .ax-member-role {
+        margin-top: .2rem;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--color-ax-rust);
+    }
+
+    .ax-member-bio { margin-top: .75rem; font-size: .95rem; color: var(--color-slate-600); }
+
+    /* ---------- Call to action ---------- */
+
+    .ax-cta { padding-block: clamp(3rem, 6vw, 5rem); }
+
+    .ax-cta-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: clamp(2rem, 5vw, 3.5rem);
+        border-radius: 2rem;
+        background:
+            radial-gradient(circle at 8% 100%, #ffa62b40, transparent 45%),
+            var(--color-ax-forest);
+        box-shadow: 0 30px 60px -36px #06402bcc;
+
+        @media (min-width: 1024px) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+}
